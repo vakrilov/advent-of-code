@@ -5,7 +5,6 @@ from collections import Counter
 # f = open(os.path.dirname(__file__) + "/sample.txt", "r", encoding="utf-8")
 f = open(os.path.dirname(__file__) + "/input.txt", "r", encoding="utf-8")
 line = f.readline().removesuffix("\n")
-print(line)
 
 remains = {
     "r": 0,
@@ -38,14 +37,20 @@ counts = Counter(ch for ch in line)
 # print("part 2:", 223 * 6 + 5 + 176 * 6 + 5 + 175 * 6 + 5 + 293 * 6 + 4 + 199 * 6)
 
 
-current = 0
+pos = 0
 while len(counts) > 0:
-    max = -1
     maxKey = ""
+    maxKeyDist = -1
     for k in counts.keys():
-        if dist(current, remains[k]) > max:
-            max = dist(current, remains[k])
+        keyDist = dist(pos % 6, remains[k])
+        if keyDist > maxKeyDist:
+            maxKeyDist = keyDist
             maxKey = k
 
+    pos += maxKeyDist
+    pos += (counts[maxKey] - 1) * 6
+    counts.pop(maxKey)
+
+print("part 2:", pos)
 
 # %%
