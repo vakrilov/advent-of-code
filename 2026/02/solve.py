@@ -4,9 +4,10 @@ from collections import Counter
 
 # f = open(os.path.dirname(__file__) + "/sample.txt", "r", encoding="utf-8")
 f = open(os.path.dirname(__file__) + "/input.txt", "r", encoding="utf-8")
+line = f.readline().removesuffix("\n")
+print(line)
 
-pos = 0
-rems = {
+remains = {
     "r": 0,
     "o": 1,
     "y": 2,
@@ -15,26 +16,36 @@ rems = {
     "v": 5,
 }
 
-lines = [l.removesuffix("\n") for l in f.readlines()]
 
-for ch in lines[0]:
-    current = pos % 6
-    target = rems[ch]
-
+def dist(current: int, target: int):
     if target > current:
-        pos += target - current
+        return target - current
     else:
-        pos += (target + 6) - current
+        return (target + 6) - current
+
+
+pos = 0
+for ch in line:
+    pos += dist(pos % 6, remains[ch])
 
 
 print("part 1:", pos)
 
 # %%
 
-counts = Counter(ch for ch in lines[0])
-
+counts = Counter(ch for ch in line)
 # print(counts)
-#                r         v             b             g             o
-print("part 2:", 223 * 6 + 5 + 176 * 6 + 5 + 175 * 6 + 5 + 293 * 6 + 4 + 199 * 6)
+# print("part 2:", 223 * 6 + 5 + 176 * 6 + 5 + 175 * 6 + 5 + 293 * 6 + 4 + 199 * 6)
+
+
+current = 0
+while len(counts) > 0:
+    max = -1
+    maxKey = ""
+    for k in counts.keys():
+        if dist(current, remains[k]) > max:
+            max = dist(current, remains[k])
+            maxKey = k
+
 
 # %%
